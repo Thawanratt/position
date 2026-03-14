@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ชำระเงิน - Cosmetics</title>
+  <link rel="stylesheet" href="assets/css/checkout.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo"><span class="logo-text">Cosmetics</span></a>
+    <div class="nav-secure"><i class="fas fa-lock"></i> ชำระเงินปลอดภัย SSL</div>
+  </nav>
+
+  <main class="checkout-main">
+    <div class="checkout-grid">
+
+      <!-- ===== LEFT ===== -->
+      <div class="left-col">
+
+        <!-- SECTION 1: ที่อยู่ -->
+        <div class="section-card">
+          <div class="sec-header">
+            <div class="sec-num">1</div>
+            <h3>ที่อยู่จัดส่ง</h3>
+          </div>
+          <div class="form-grid">
+            <div class="fg">
+              <label>ชื่อ <span class="req">*</span></label>
+              <input type="text" id="fname" placeholder="ชื่อของคุณ"/>
+              <span class="err" id="err-fname"></span>
+            </div>
+            <div class="fg">
+              <label>นามสกุล <span class="req">*</span></label>
+              <input type="text" id="lname" placeholder="นามสกุลของคุณ"/>
+              <span class="err" id="err-lname"></span>
+            </div>
+            <div class="fg full">
+              <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
+              <input type="tel" id="phone" placeholder="08X-XXX-XXXX" maxlength="12"/>
+              <span class="err" id="err-phone"></span>
+            </div>
+            <div class="fg full">
+              <label>ที่อยู่ <span class="req">*</span></label>
+              <input type="text" id="address" placeholder="บ้านเลขที่ ถนน ซอย แขวง/ตำบล"/>
+              <span class="err" id="err-address"></span>
+            </div>
+            <div class="fg">
+              <label>จังหวัด <span class="req">*</span></label>
+              <select id="province">
+                <option value="">เลือกจังหวัด</option>
+                <option>กรุงเทพมหานคร</option><option>นครปฐม</option>
+                <option>นนทบุรี</option><option>ปทุมธานี</option>
+                <option>สมุทรปราการ</option><option>เชียงใหม่</option>
+                <option>ขอนแก่น</option><option>ชลบุรี</option>
+                <option>ภูเก็ต</option><option>อื่นๆ</option>
+              </select>
+              <span class="err" id="err-province"></span>
+            </div>
+            <div class="fg">
+              <label>รหัสไปรษณีย์ <span class="req">*</span></label>
+              <input type="text" id="zip" placeholder="10xxx" maxlength="5"
+                oninput="this.value=this.value.replace(/\D/g,'')"/>
+              <span class="err" id="err-zip"></span>
+            </div>
+          </div>
+
+          <div class="ship-section">
+            <h4 class="sub-title"><i class="fas fa-truck"></i> วิธีจัดส่ง</h4>
+            <div class="ship-opts">
+              <label class="ship-opt active" id="opt-std">
+                <input type="radio" name="ship" value="50" checked onchange="onShip(this)"/>
+                <div class="ship-left">
+                  <span class="ship-name">จัดส่งปกติ</span>
+                  <span class="ship-eta">2–4 วันทำการ</span>
+                </div>
+                <span class="ship-price" id="price-std">฿50</span>
+              </label>
+              <label class="ship-opt" id="opt-exp">
+                <input type="radio" name="ship" value="120" onchange="onShip(this)"/>
+                <div class="ship-left">
+                  <span class="ship-name"><i class="fas fa-bolt" style="color:#f4a523;font-size:.7rem"></i> Express</span>
+                  <span class="ship-eta">1 วันทำการ</span>
+                </div>
+                <span class="ship-price">฿120</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: ชำระเงิน -->
+        <div class="section-card">
+          <div class="sec-header">
+            <div class="sec-num">2</div>
+            <h3>วิธีชำระเงิน</h3>
+          </div>
+
+          <div class="pay-tabs">
+            <button class="pay-tab active" onclick="switchPay('card',this)">
+              <i class="fas fa-credit-card"></i> บัตรเครดิต/เดบิต
+            </button>
+            <button class="pay-tab" onclick="switchPay('qr',this)">
+              <i class="fas fa-qrcode"></i> PromptPay
+            </button>
+            <button class="pay-tab" onclick="switchPay('bank',this)">
+              <i class="fas fa-university"></i> โอนเงิน
+            </button>
+          </div>
+
+          <!-- CARD -->
+          <div class="pay-pane active" id="pane-card">
+            <div class="card-vis">
+              <div class="cv-chip"><i class="fas fa-microchip"></i></div>
+              <div class="cv-num" id="cv-num">•••• •••• •••• ••••</div>
+              <div class="cv-foot">
+                <div><div class="cv-lbl">ชื่อผู้ถือบัตร</div><div class="cv-val" id="cv-name">YOUR NAME</div></div>
+                <div><div class="cv-lbl">หมดอายุ</div><div class="cv-val" id="cv-exp">MM/YY</div></div>
+                <div class="cv-brand" id="cv-brand"><i class="fab fa-cc-visa"></i></div>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-top:18px">
+              <div class="fg full">
+                <label>หมายเลขบัตร <span class="req">*</span></label>
+                <div class="inp-ico">
+                  <input type="text" id="c-num" placeholder="0000 0000 0000 0000"
+                    maxlength="19" oninput="fmtCard(this)" onkeyup="liveCard()"/>
+                  <i class="fab fa-cc-visa inp-ico-i" id="c-ico"></i>
+                </div>
+                <span class="err" id="err-cnum"></span>
+              </div>
+              <div class="fg full">
+                <label>ชื่อบนบัตร <span class="req">*</span></label>
+                <input type="text" id="c-name" placeholder="NAME SURNAME (ภาษาอังกฤษ)"
+                  oninput="liveCard()" style="text-transform:uppercase"/>
+                <span class="err" id="err-cname"></span>
+              </div>
+              <div class="fg">
+                <label>วันหมดอายุ <span class="req">*</span></label>
+                <input type="text" id="c-exp" placeholder="MM/YY" maxlength="5"
+                  oninput="fmtExpiry(this)" onkeyup="liveCard()"/>
+                <span class="err" id="err-cexp"></span>
+              </div>
+              <div class="fg">
+                <label>CVV <span class="req">*</span>
+                  <i class="fas fa-question-circle" title="3-4 หลักด้านหลังบัตร"
+                    style="color:#b89aab;font-size:.75rem;cursor:help"></i>
+                </label>
+                <input type="password" id="c-cvv" placeholder="•••" maxlength="4"/>
+                <span class="err" id="err-ccvv"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROMPTPAY -->
+          <div class="pay-pane" id="pane-qr">
+            <div class="qr-wrap">
+              <div class="qr-top">
+                <span class="qr-title"><i class="fas fa-qrcode"></i> สแกน QR ชำระเงิน</span>
+                <div class="qr-timer-pill"><i class="fas fa-clock"></i> <span id="qr-cd">10:00</span></div>
+              </div>
+              <div class="qr-body">
+                <div class="qr-box">
+                  <svg viewBox="0 0 100 100" width="190" height="190" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="5" width="30" height="30" fill="none" stroke="#2c1a22" stroke-width="3.5"/>
+                    <rect x="11" y="11" width="18" height="18" fill="#2c1a22"/>
+                    <rect x="65" y="5" width="30" height="30" fill="none" stroke="#2c1a22" stroke-width="3.5"/>
+                    <rect x="71" y="11" width="18" height="18" fill="#2c1a22"/>
+                    <rect x="5" y="65" width="30" height="30" fill="none" stroke="#2c1a22" stroke-width="3.5"/>
+                    <rect x="11" y="71" width="18" height="18" fill="#2c1a22"/>
+                    <rect x="42" y="5" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="52" y="5" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="42" y="14" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="42" y="42" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="52" y="52" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="62" y="42" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="72" y="52" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="82" y="52" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="72" y="72" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="52" y="72" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="42" y="82" width="7" height="7" fill="#2c1a22"/>
+                    <rect x="82" y="82" width="7" height="7" fill="#2c1a22"/>
+                  </svg>
+                </div>
+                <div class="qr-info">
+                  <div class="qr-amt-lbl">ยอดที่ต้องชำระ</div>
+                  <div class="qr-amt" id="qr-amt">฿0</div>
+                  <div class="qr-acct"><i class="fas fa-mobile-alt"></i> PromptPay: 062-xxx-xxxx</div>
+                  <div class="qr-how">
+                    <div class="qh"><span>1</span> เปิดแอปธนาคาร</div>
+                    <div class="qh"><span>2</span> เลือก "สแกน QR"</div>
+                    <div class="qh"><span>3</span> ยืนยันยอดชำระ</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BANK TRANSFER -->
+          <div class="pay-pane" id="pane-bank">
+            <p class="bank-desc">เลือกบัญชีธนาคาร แล้วโอนเงินตามยอดในสรุปคำสั่งซื้อ</p>
+            <div class="bank-list">
+              <div class="bank-item active" onclick="pickBank(this)">
+                <div class="bk-logo kbank"><i class="fas fa-seedling"></i></div>
+                <div class="bk-det">
+                  <div class="bk-nm">กสิกรไทย (KBank)</div>
+                  <div class="bk-ac">xxx-x-xx123-x &nbsp;|&nbsp; บจก. คอสเมติกส์</div>
+                </div>
+                <i class="fas fa-check-circle bk-chk"></i>
+              </div>
+              <div class="bank-item" onclick="pickBank(this)">
+                <div class="bk-logo scb"><i class="fas fa-gem"></i></div>
+                <div class="bk-det">
+                  <div class="bk-nm">ไทยพาณิชย์ (SCB)</div>
+                  <div class="bk-ac">xxx-xxx456-x &nbsp;|&nbsp; บจก. คอสเมติกส์</div>
+                </div>
+                <i class="fas fa-check-circle bk-chk"></i>
+              </div>
+              <div class="bank-item" onclick="pickBank(this)">
+                <div class="bk-logo bbl"><i class="fas fa-landmark"></i></div>
+                <div class="bk-det">
+                  <div class="bk-nm">กรุงเทพ (BBL)</div>
+                  <div class="bk-ac">xxx-x-xx789-x &nbsp;|&nbsp; บจก. คอสเมติกส์</div>
+                </div>
+                <i class="fas fa-check-circle bk-chk"></i>
+              </div>
+            </div>
+            <div class="slip-zone">
+              <p class="slip-lbl">แนบสลิปโอนเงิน <span class="req">*</span></p>
+              <label class="slip-drop" id="slip-drop">
+                <input type="file" accept="image/*" id="slip-inp" onchange="onSlip(this)"/>
+                <div class="slip-inner" id="slip-inner">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <span>คลิกหรือลากไฟล์มาวาง</span>
+                  <small>JPG, PNG ไม่เกิน 5MB</small>
+                </div>
+                <img id="slip-img" style="display:none;max-width:100%;max-height:200px;border-radius:10px;"/>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: โค้ดส่วนลด -->
+        <div class="section-card">
+          <div class="sec-header">
+            <div class="sec-num"><i class="fas fa-tag" style="font-size:.8rem"></i></div>
+            <h3>โค้ดส่วนลด</h3>
+          </div>
+          <div class="coupon-row">
+            <input type="text" id="coup-inp" placeholder="กรอกโค้ดส่วนลด (ลอง BEAUTY50)"/>
+            <button onclick="applyCoupon()">ใช้โค้ด</button>
+          </div>
+          <div id="coup-msg"></div>
+        </div>
+
+        <!-- PAY BUTTON -->
+        <button class="btn-pay" id="btn-pay" onclick="placeOrder()">
+          <i class="fas fa-lock"></i>
+          <span>ยืนยันและชำระเงิน</span>
+          <span class="btn-amt" id="btn-amt">฿0</span>
+        </button>
+        <p class="sec-note"><i class="fas fa-shield-alt"></i> ข้อมูลถูกเข้ารหัส SSL 256-bit ปลอดภัย 100%</p>
+
+      </div>
+
+      <!-- ===== RIGHT: SUMMARY ===== -->
+      <aside class="right-col">
+        <div class="summary-card">
+          <div class="sum-head">
+            <h3>สรุปคำสั่งซื้อ</h3>
+            <span class="sum-count" id="sum-count">0 รายการ</span>
+          </div>
+          <div class="sum-items" id="sum-items">
+            <div class="sum-empty"><i class="fas fa-shopping-bag"></i><p>ตะกร้าว่างเปล่า</p></div>
+          </div>
+          <div class="sum-totals">
+            <div class="st-row"><span>ราคาสินค้า</span><span id="st-sub">฿0</span></div>
+            <div class="st-row"><span>ค่าจัดส่ง</span><span id="st-ship">฿50</span></div>
+            <div class="st-row disc" id="st-disc-row" style="display:none">
+              <span>ส่วนลด</span><span id="st-disc">-฿0</span>
+            </div>
+            <div class="st-row grand">
+              <span>รวมทั้งหมด</span><span id="st-total">฿0</span>
+            </div>
+          </div>
+          <div class="trust-list">
+            <div><i class="fas fa-shield-alt"></i> ชำระเงินปลอดภัย</div>
+            <div><i class="fas fa-undo-alt"></i> คืนสินค้าฟรี 7 วัน</div>
+            <div><i class="fas fa-truck"></i> จัดส่งทั่วไทย</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-bg" id="modal-success">
+    <div class="modal-box">
+      <div class="check-circle">
+        <svg viewBox="0 0 80 80" width="80" height="80">
+          <circle cx="40" cy="40" r="36" fill="#e8f8f1" stroke="#2e9e6a" stroke-width="3"/>
+          <path d="M24 40 l12 12 l20-22" fill="none" stroke="#2e9e6a" stroke-width="4.5"
+            stroke-linecap="round" stroke-linejoin="round"
+            stroke-dasharray="50" stroke-dashoffset="50" id="chk-path"/>
+        </svg>
+      </div>
+      <h3>สั่งซื้อสำเร็จ! 🎉</h3>
+      <p>ขอบคุณสำหรับการสั่งซื้อ<br/>เราจะจัดส่งสินค้าโดยเร็วที่สุด</p>
+      <div class="modal-oid">หมายเลขออเดอร์: <strong id="oid"></strong></div>
+      <a href="index.html" class="modal-btn">กลับหน้าหลัก <i class="fas fa-home"></i></a>
+    </div>
+  </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

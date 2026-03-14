@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact - Cosmetics</title>
+  <link rel="stylesheet" href="assets/css/contact.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="https://i.imgur.com/8QfYBUt.png" alt="Cosmetics Logo" onerror="this.style.display='none'"/>
+      <span class="logo-text">Cosmetics</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge">3</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Get in Touch</p>
+      <h1>ติดต่อ<span class="highlight">เรา</span></h1>
+      <p class="hero-desc">มีคำถาม ข้อเสนอแนะ หรืออยากร่วมงานกับเรา?<br/>เราพร้อมรับฟังคุณเสมอ</p>
+    </div>
+  </section>
+
+  <!-- INFO CARDS -->
+  <div class="info-cards-wrap">
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h4>ที่อยู่</h4>
+        <p>123 ถนนสุขุมวิท<br/>แขวงคลองเตย กรุงเทพฯ 10110</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+        <h4>โทรศัพท์</h4>
+        <p>02-123-4567<br/>จันทร์–ศุกร์ 09:00–18:00</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+        <h4>อีเมล</h4>
+        <p>hello@cosmetics.th<br/>support@cosmetics.th</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fab fa-line"></i></div>
+        <h4>LINE Official</h4>
+        <p>@cosmetics_th<br/>ตอบกลับภายใน 1 ชั่วโมง</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <section class="contact-main">
+    <div class="container two-col">
+
+      <!-- FORM -->
+      <div class="form-side">
+        <p class="section-eyebrow">ส่งข้อความ</p>
+        <h2>เราพร้อมช่วยเหลือคุณ</h2>
+        <p class="form-desc">กรอกแบบฟอร์มด้านล่าง ทีมงานของเราจะติดต่อกลับภายใน 24 ชั่วโมง</p>
+
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>ชื่อ <span class="required">*</span></label>
+              <input type="text" placeholder="ชื่อของคุณ"/>
+            </div>
+            <div class="form-group">
+              <label>นามสกุล <span class="required">*</span></label>
+              <input type="text" placeholder="นามสกุลของคุณ"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>อีเมล <span class="required">*</span></label>
+            <input type="email" placeholder="example@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>เบอร์โทรศัพท์</label>
+            <input type="tel" placeholder="08X-XXX-XXXX"/>
+          </div>
+          <div class="form-group">
+            <label>หัวข้อ <span class="required">*</span></label>
+            <select>
+              <option value="" disabled selected>เลือกหัวข้อ</option>
+              <option>สอบถามสินค้า</option>
+              <option>ติดตามคำสั่งซื้อ</option>
+              <option>การคืนสินค้า / คืนเงิน</option>
+              <option>ร่วมงานกับเรา</option>
+              <option>อื่นๆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ข้อความ <span class="required">*</span></label>
+            <textarea rows="5" placeholder="เขียนข้อความของคุณที่นี่..."></textarea>
+          </div>
+          <button class="submit-btn" onclick="handleSubmit(this)">
+            <span class="btn-text">ส่งข้อความ</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+          <div class="success-msg" id="successMsg">
+            <i class="fas fa-check-circle"></i> ส่งข้อความสำเร็จ! เราจะติดต่อกลับเร็วๆ นี้
+          </div>
+        </div>
+      </div>
+
+      <!-- MAP + SOCIAL -->
+      <div class="right-side">
+        <div class="map-box">
+          <div class="map-placeholder">
+            <div class="map-pin"><i class="fas fa-map-marker-alt"></i></div>
+            <p>123 ถนนสุขุมวิท กรุงเทพฯ</p>
+            <a href="https://maps.google.com" target="_blank" class="map-link">
+              <i class="fas fa-directions"></i> ดูเส้นทาง Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="hours-box">
+          <h4><i class="far fa-clock"></i> เวลาทำการ</h4>
+          <ul class="hours-list">
+            <li><span>จันทร์ – ศุกร์</span><span class="time open">09:00 – 18:00</span></li>
+            <li><span>เสาร์</span><span class="time open">10:00 – 17:00</span></li>
+            <li><span>อาทิตย์</span><span class="time closed">ปิดทำการ</span></li>
+          </ul>
+        </div>
+
+        <div class="social-box">
+          <h4>ติดตามเราได้ที่</h4>
+          <div class="social-links">
+            <a href="#" class="social-item ig">
+              <i class="fab fa-instagram"></i>
+              <span>Instagram</span>
+            </a>
+            <a href="#" class="social-item fb">
+              <i class="fab fa-facebook-f"></i>
+              <span>Facebook</span>
+            </a>
+            <a href="#" class="social-item line">
+              <i class="fab fa-line"></i>
+              <span>LINE</span>
+            </a>
+            <a href="#" class="social-item tiktok">
+              <i class="fab fa-tiktok"></i>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <p class="section-eyebrow center">FAQ</p>
+      <h2 class="center">คำถามที่พบบ่อย</h2>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>สั่งซื้อสินค้าได้อย่างไร?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <p>คุณสามารถสั่งซื้อสินค้าได้ผ่านเว็บไซต์ของเรา โดยเลือกสินค้าที่ต้องการ ใส่ลงตะกร้า แล้วดำเนินการชำระเงิน รองรับบัตรเครดิต/เดบิต, PromptPay และโอนผ่านธนาคาร</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>จัดส่งสินค้าภายในกี่วัน?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <p>กรุงเทพฯ และปริมณฑล 1–2 วันทำการ ต่างจังหวัด 2–4 วันทำการ สำหรับออเดอร์ที่สั่งก่อน 14:00 น. จะดำเนินการจัดส่งในวันเดียวกัน</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>สามารถคืนหรือเปลี่ยนสินค้าได้ไหม?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <p>รับคืนสินค้าภายใน 7 วัน นับจากวันที่ได้รับสินค้า โดยสินค้าต้องอยู่ในสภาพเดิม ยังไม่ได้เปิดใช้งาน และมีบรรจุภัณฑ์ครบถ้วน กรุณาติดต่อทีมงานก่อนส่งคืน</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>มีโปรแกรมสมาชิกหรือสะสมแต้มไหม?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <p>มีครับ! สมาชิก Cosmetics Club จะได้รับแต้มสะสมจากทุกการซื้อ แลกรับส่วนลดและของรางวัลพิเศษ สมัครสมาชิกฟรีได้เลยที่หน้าเว็บไซต์</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2569 Cosmetics. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function handleSubmit(btn) {
+      btn.classList.add('loading');
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.classList.add('done');
+        document.getElementById('successMsg').classList.add('show');
+      }, 1400);
+    }
+    
+  </script>
+    <script src="assets/js/cart.js"></script>
+</body>
+</html>

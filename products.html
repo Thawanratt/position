@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products - Cosmetics</title>
+  <link rel="stylesheet" href="assets/css/products.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="https://i.imgur.com/8QfYBUt.png" alt="Cosmetics Logo" onerror="this.style.display='none'"/>
+      <span class="logo-text">Cosmetics</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge">3</span>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- SIDEBAR FILTER -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>หมวดหมู่</h3>
+        <ul class="filter-list">
+          <li><label><input type="checkbox" checked/> ทั้งหมด <span class="count">(248)</span></label></li>
+          <li><label><input type="checkbox"/> สกินแคร์ <span class="count">(89)</span></label></li>
+          <li><label><input type="checkbox"/> เมคอัพ <span class="count">(64)</span></label></li>
+          <li><label><input type="checkbox"/> ครีมกันแดด <span class="count">(42)</span></label></li>
+          <li><label><input type="checkbox"/> ทำความสะอาด <span class="count">(35)</span></label></li>
+          <li><label><input type="checkbox"/> ผมและร่างกาย <span class="count">(18)</span></label></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>แบรนด์</h3>
+        <ul class="filter-list">
+          <li><label><input type="checkbox"/> Biore <span class="count">(24)</span></label></li>
+          <li><label><input type="checkbox"/> Vaseline <span class="count">(18)</span></label></li>
+          <li><label><input type="checkbox"/> Lancome <span class="count">(15)</span></label></li>
+          <li><label><input type="checkbox"/> MizuMi <span class="count">(12)</span></label></li>
+          <li><label><input type="checkbox"/> BIOTHERM <span class="count">(9)</span></label></li>
+          <li><label><input type="checkbox"/> BSC <span class="count">(7)</span></label></li>
+          <li><label><input type="checkbox"/> Parrot <span class="count">(5)</span></label></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>คะแนนรีวิว</h3>
+        <ul class="filter-list rating-filter">
+          <li><label><input type="checkbox"/> <span class="stars">★★★★★</span> 5 ดาว</label></li>
+          <li><label><input type="checkbox"/> <span class="stars">★★★★</span>☆ 4+ ดาว</label></li>
+          <li><label><input type="checkbox"/> <span class="stars">★★★</span>☆☆ 3+ ดาว</label></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- PRODUCT AREA -->
+    <section class="product-area">
+
+      <!-- TOP BAR -->
+      <div class="product-topbar">
+        <div class="topbar-left">
+          <h2>ผลิตภัณฑ์ <span class="result-count">248 รายการ</span></h2>
+          <p class="topbar-sub">ค้นหารีวิวผลิตภัณฑ์ที่คุณต้องการได้ที่นี่</p>
+        </div>
+        <div class="topbar-right">
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="ค้นหาผลิตภัณฑ์..."/>
+          </div>
+          <div class="sort-select">
+            <label>จัดเรียง</label>
+            <select>
+              <option>รีวิวมากที่สุด</option>
+              <option>คะแนนสูงสุด</option>
+              <option>ใหม่ล่าสุด</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP 100 BANNER -->
+      <div class="top100-banner">
+        <span class="star-deco">★★</span>
+        Top 100 จัดอันดับผลิตภัณฑ์ที่มีรีวิวมากที่สุดใน 3 เดือน
+        <span class="star-deco">★★</span>
+        <div class="date-range"><i class="far fa-calendar-alt"></i> 14 ธ.ค. 2568 – 14 มี.ค. 2569</div>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="product-grid">
+
+        <!-- Card 1 -->
+        <div class="product-card recommend">
+          <div class="badge-recommend">Recommend</div>
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=200&h=200&fit=crop" alt="MizuMi Cleansing Balm"/>
+          </div>
+          <div class="card-body">
+            <span class="brand-tag">MizuMi</span>
+            <h4>3-In-1 Melt Away Cleansing Balm Coconut</h4>
+            <div class="rating">
+              <span class="stars empty">☆☆☆☆☆</span>
+              <span class="review-count">(0 รีวิว)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=200&h=200&fit=crop" alt="Biore UV"/>
+          </div>
+          <div class="card-body">
+            <span class="brand-tag biore">Biore</span>
+            <h4>UV Aqua Rich Watery Essence SPF50+ PA++++</h4>
+            <div class="rating">
+              <span class="stars">★★★★</span>☆
+              <span class="score">4.3</span>
+              <span class="review-count">(1200 รีวิว)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card">
+          <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=200&h=200&fit=crop" alt="Lancome Matte Shaker"/>
+          </div>
+          <div class="card-body">
+            <span class="brand-tag lancome">Lancome</span>
+            <h4>Matte Shaker</h4>
+            <div class="rating">
+              <span class="stars">★★★★</span>☆
+              <span class="score">4.6</span>
+              <span class="review-count">(612 รีวิว)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="product-card featured">
+          <div class="badge-rank">🏆 อันดับ 2 body lotion</div>
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=200&h=200&fit=crop" alt="Vaseline Bright UV"/>
+          </div>
+          <div class="card-body">
+            <span class="brand-tag vaseline">Vaseline</span>
+            <h4>Healthy Bright UV Extra Brightening Gluta Ceramide</h4>
+            <div class="rating">
+              <span class="stars">★★★★</span>☆
+              <span class="score">4.3</span>
+              <span class="review-count">(637 รีวิว)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="product-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1571875257727-256c39da42af?w=200&h=200&fit=crop" alt="Parrot Oil in Bath"/>
+          </div>
+          <div class="card-body">
+            <span class="brand-tag parrot">Parrot</span>
+            <h4>Oil in Bath</h4>
+            <div class="rating">
+              <span class="stars">★★★★</span>☆
+              <span class="score">4.6</span>
+              <span class="review-count">(535 รีวิว)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="product-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=200&h=200&fit=crop" alt="BSC Sunscreen"/>
+          </div>
+          <div class="card-body">
+            <span class="brand-tag bsc">BSC</span>
+            <h4>Expert White Spot Protect Sunscreen SPF50+</h4>
+            <div class="rating">
+              <span class="stars">★★★★</span>☆
+              <span class="score">4.8</span>
+              <span class="review-count">(312 รีวิว)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="product-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=200&h=200&fit=crop" alt="BIOTHERM Life Plankton"/>
+          </div>
+          <div class="card-body">
+            <span class="brand-tag biotherm">BIOTHERM</span>
+            <h4>Life Plankton™ Essence</h4>
+            <div class="rating">
+              <span class="stars">★★★★</span>☆
+              <span class="score">4.7</span>
+              <span class="review-count">(502 รีวิว)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="product-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=200&h=200&fit=crop" alt="Vaseline Body Wash"/>
+          </div>
+          <div class="card-body">
+            <span class="brand-tag vaseline">Vaseline</span>
+            <h4>Body Wash Glutaglow</h4>
+            <div class="rating">
+              <span class="stars">★★★★</span>☆
+              <span class="score">4.7</span>
+              <span class="review-count">(458 รีวิว)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span>...</span>
+        <button class="page-btn">24</button>
+        <button class="page-btn next">ถัดไป <i class="fas fa-chevron-right"></i></button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2569 Cosmetics. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>

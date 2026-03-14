@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>เข้าสู่ระบบ — Cosmetics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:     #c0385a;
+      --rose-lt:  #e8547a;
+      --rose-bg:  #fce8ef;
+      --rose-mid: #f0dce2;
+      --dark:     #2c1a22;
+      --mid:      #8a6070;
+      --bg:       #fff8f9;
+      --white:    #ffffff;
+      --green:    #2e9e6a;
+      --err:      #e03030;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* ---- LEFT PANEL ---- */
+    .left-panel {
+      width: 45%;
+      background: linear-gradient(145deg, #2c1a22 0%, #c0385a 60%, #e8547a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      top: -120px; left: -120px;
+    }
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      bottom: -60px; right: -60px;
+    }
+
+    .brand-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.8rem;
+      color: #fff;
+      margin-bottom: 12px;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .brand-tagline {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .left-features {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+      max-width: 280px;
+      position: relative; z-index: 1;
+    }
+
+    .feat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .feat-item:nth-child(1) { animation-delay: 0.2s; }
+    .feat-item:nth-child(2) { animation-delay: 0.3s; }
+    .feat-item:nth-child(3) { animation-delay: 0.4s; }
+
+    .feat-icon {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+    }
+    .feat-text { color: rgba(255,255,255,0.85); font-size: 0.88rem; line-height: 1.5; }
+    .feat-text strong { display: block; color: #fff; font-weight: 600; font-size: 0.9rem; }
+
+    /* ---- RIGHT PANEL ---- */
+    .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .auth-box {
+  width: 100%;
+  max-width: 460px;        /* เพิ่มจาก 400px */
+  padding: 40px;           /* เพิ่มบรรทัดนี้ */
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(192,56,90,0.08);
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+    .auth-welcome {
+      margin-bottom: 32px;
+    }
+    .auth-welcome h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .auth-welcome p {
+      font-size: 0.88rem;
+      color: var(--mid);
+    }
+
+    /* ---- TABS ---- */
+    .auth-tabs {
+      display: flex;
+      background: var(--rose-mid);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 28px;
+      gap: 4px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--rose);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(192,56,90,0.15);
+    }
+
+    /* ---- FORM ---- */
+    .auth-pane { display: none; }
+    .auth-pane.active { display: block; }
+
+    .fg {
+      margin-bottom: 16px;
+    }
+    .fg label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--mid);
+      margin-bottom: 6px;
+    }
+    .inp-wrap {
+      position: relative;
+    }
+    .inp-wrap i {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--mid);
+      font-size: 0.85rem;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+    .inp-wrap input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border: 1.5px solid var(--rose-mid);
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      color: var(--dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .inp-wrap input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(192,56,90,0.1);
+    }
+    .inp-wrap input:focus + i,
+    .inp-wrap i:has(+ input:focus) { color: var(--rose); }
+    .inp-wrap input.error { border-color: var(--err); }
+
+    .toggle-pw {
+      position: absolute;
+      right: 14px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      cursor: pointer; color: var(--mid);
+      font-size: 0.85rem;
+      transition: color 0.2s;
+      pointer-events: all;
+    }
+    .toggle-pw:hover { color: var(--rose); }
+
+    .err-msg {
+      font-size: 0.72rem;
+      color: var(--err);
+      margin-top: 4px;
+      display: none;
+    }
+    .err-msg.show { display: block; }
+
+    .forgot-link {
+      display: block;
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--rose);
+      text-decoration: none;
+      margin-top: -8px;
+      margin-bottom: 20px;
+      transition: opacity 0.2s;
+    }
+    .forgot-link:hover { opacity: 0.7; }
+
+    /* ---- ALERT ---- */
+    .auth-alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .auth-alert.show { display: flex; }
+    .auth-alert.error   { background: #fff0f0; color: var(--err); border: 1px solid #ffd0d0; }
+    .auth-alert.success { background: #f0fff7; color: var(--green); border: 1px solid #c0eedd; }
+
+    /* ---- SUBMIT ---- */
+    .btn-auth {
+      width: 100%;
+      padding: 14px;
+      background: var(--rose);
+      color: #fff;
+      border: none; border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.25s;
+      margin-bottom: 20px;
+    }
+    .btn-auth:hover:not(:disabled) {
+      background: var(--rose-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(192,56,90,0.3);
+    }
+    .btn-auth:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* ---- DIVIDER ---- */
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1.5px; background: var(--rose-mid);
+    }
+    .divider span { font-size: 0.75rem; color: var(--mid); white-space: nowrap; }
+
+    /* ---- GOOGLE BTN ---- */
+    .btn-google {
+      width: 100%;
+      padding: 12px;
+      background: var(--white);
+      color: var(--dark);
+      border: 1.5px solid var(--rose-mid);
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: all 0.2s;
+    }
+    .btn-google:hover {
+      border-color: #c0385a;
+      background: var(--rose-bg);
+    }
+    .btn-google img { width: 18px; height: 18px; }
+
+    /* ---- TERMS ---- */
+    .terms-note {
+      font-size: 0.72rem;
+      color: var(--mid);
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    .terms-note a { color: var(--rose); text-decoration: none; }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 680px) {
+      .left-panel { display: none; }
+      .right-panel { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LEFT -->
+<div class="left-panel">
+  <div class="brand-logo">Cosmetics</div>
+  <div class="brand-tagline">Beauty for everyone</div>
+  <div class="left-features">
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fas fa-shipping-fast"></i></div>
+      <div class="feat-text">
+        <strong>จัดส่งทั่วไทย</strong>
+        ซื้อครบ ฿500 ส่งฟรี!
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fas fa-undo-alt"></i></div>
+      <div class="feat-text">
+        <strong>คืนสินค้าฟรี 7 วัน</strong>
+        ไม่พอใจ คืนได้ไม่มีคำถาม
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+      <div class="feat-text">
+        <strong>ชำระเงินปลอดภัย</strong>
+        เข้ารหัส SSL 256-bit
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT -->
+<div class="right-panel">
+  <div class="auth-box">
+
+    <div class="auth-welcome">
+      <h1 id="welcome-title">ยินดีต้อนรับกลับ 👋</h1>
+      <p id="welcome-sub">เข้าสู่ระบบเพื่อดูประวัติและสั่งซื้อสินค้า</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login', this)">เข้าสู่ระบบ</button>
+      <button class="auth-tab" onclick="switchTab('register', this)">สมัครสมาชิก</button>
+    </div>
+
+    <!-- ALERT -->
+    <div class="auth-alert" id="auth-alert">
+      <i class="fas fa-exclamation-circle"></i>
+      <span id="alert-msg"></span>
+    </div>
+
+    <!-- ===== LOGIN PANE ===== -->
+    <div class="auth-pane active" id="pane-login">
+      <div class="fg">
+        <label>อีเมล</label>
+        <div class="inp-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="login-email" placeholder="example@email.com"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label>รหัสผ่าน</label>
+        <div class="inp-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="login-pw" placeholder="รหัสผ่านของคุณ"/>
+          <button class="toggle-pw" type="button" onclick="togglePw('login-pw', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      <a href="#" class="forgot-link" onclick="forgotPassword()">ลืมรหัสผ่าน?</a>
+      <button class="btn-auth" id="btn-login" onclick="doLogin()">
+        <i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ
+      </button>
+      <div class="divider"><span>หรือเข้าสู่ระบบด้วย</span></div>
+      <button class="btn-google" onclick="doGoogle()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"/>
+        Google
+      </button>
+    </div>
+
+    <!-- ===== REGISTER PANE ===== -->
+    <div class="auth-pane" id="pane-register">
+      <div class="fg">
+        <label>ชื่อ-นามสกุล</label>
+        <div class="inp-wrap">
+          <i class="fas fa-user"></i>
+          <input type="text" id="reg-name" placeholder="ชื่อของคุณ"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label>อีเมล</label>
+        <div class="inp-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="reg-email" placeholder="example@email.com"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label>รหัสผ่าน</label>
+        <div class="inp-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="reg-pw" placeholder="อย่างน้อย 6 ตัวอักษร"/>
+          <button class="toggle-pw" type="button" onclick="togglePw('reg-pw', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:20px;">
+        <label>ยืนยันรหัสผ่าน</label>
+        <div class="inp-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="reg-pw2" placeholder="กรอกรหัสผ่านอีกครั้ง"/>
+          <button class="toggle-pw" type="button" onclick="togglePw('reg-pw2', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      <button class="btn-auth" id="btn-register" onclick="doRegister()">
+        <i class="fas fa-user-plus"></i> สมัครสมาชิก
+      </button>
+      <div class="divider"><span>หรือสมัครด้วย</span></div>
+      <button class="btn-google" onclick="doGoogle()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"/>
+        Google
+      </button>
+      <p class="terms-note">
+        การสมัครสมาชิก ถือว่าคุณยอมรับ
+        <a href="#">นโยบายความเป็นส่วนตัว</a> และ
+        <a href="#">เงื่อนไขการใช้งาน</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* ---- Firebase Config ---- */
+ const firebaseConfig = {
+  apiKey: "AIzaSyC4p1YXyC8FN3axCi_lKgqBQVxfDXZxE9M",
+  authDomain: "cosmeticweb-ec26c.firebaseapp.com",
+  projectId: "cosmeticweb-ec26c",
+  storageBucket: "cosmeticweb-ec26c.firebasestorage.app",
+  messagingSenderId: "1027907434020",
+  appId: "1:1027907434020:web:fb5b759ec99f89b3f20ab1"
+};
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db   = firebase.firestore();
+
+  /* ---- redirect หลัง login ---- */
+  function getRedirect() {
+    return sessionStorage.getItem('redirect_after_login') || 'index.html';
+  }
+
+  /* ---- ถ้า login อยู่แล้ว ไปหน้า redirect เลย ---- */
+  auth.onAuthStateChanged(user => {
+    if (user) window.location.href = getRedirect();
+  });
+
+  /* ---- TABS ---- */
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.auth-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.auth-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`pane-${tab}`).classList.add('active');
+    hideAlert();
+
+    if (tab === 'login') {
+      document.getElementById('welcome-title').textContent = 'ยินดีต้อนรับกลับ 👋';
+      document.getElementById('welcome-sub').textContent   = 'เข้าสู่ระบบเพื่อดูประวัติและสั่งซื้อสินค้า';
+    } else {
+      document.getElementById('welcome-title').textContent = 'สร้างบัญชีใหม่ ✨';
+      document.getElementById('welcome-sub').textContent   = 'สมัครฟรี รับสิทธิ์ส่วนลดพิเศษสำหรับสมาชิก';
+    }
+  }
+
+  /* ---- TOGGLE PASSWORD ---- */
+  function togglePw(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    const ico = btn.querySelector('i');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      ico.className = 'fas fa-eye-slash';
+    } else {
+      inp.type = 'password';
+      ico.className = 'fas fa-eye';
+    }
+  }
+
+  /* ---- ALERT ---- */
+  function showAlert(msg, type = 'error') {
+    const el  = document.getElementById('auth-alert');
+    const txt = document.getElementById('alert-msg');
+    const ico = el.querySelector('i');
+    el.className = `auth-alert show ${type}`;
+    ico.className = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+    txt.textContent = msg;
+  }
+  function hideAlert() {
+    document.getElementById('auth-alert').classList.remove('show');
+  }
+
+  /* ---- LOADING STATE ---- */
+  function setLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    btn.disabled = loading;
+    if (loading) btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังดำเนินการ...';
+  }
+
+  /* ---- LOGIN ---- */
+  async function doLogin() {
+    hideAlert();
+    const email = document.getElementById('login-email').value.trim();
+    const pw    = document.getElementById('login-pw').value;
+    if (!email || !pw) { showAlert('กรุณากรอกอีเมลและรหัสผ่าน'); return; }
+
+    setLoading('btn-login', true);
+    try {
+      await auth.signInWithEmailAndPassword(email, pw);
+      // onAuthStateChanged จะ redirect อัตโนมัติ
+    } catch (err) {
+      setLoading('btn-login', false);
+      document.getElementById('btn-login').innerHTML = '<i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ';
+      showAlert(getErrMsg(err.code));
+    }
+  }
+
+  /* ---- REGISTER ---- */
+  async function doRegister() {
+    hideAlert();
+    const name  = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const pw    = document.getElementById('reg-pw').value;
+    const pw2   = document.getElementById('reg-pw2').value;
+
+    if (!name || !email || !pw || !pw2) { showAlert('กรุณากรอกข้อมูลให้ครบ'); return; }
+    if (pw.length < 6)  { showAlert('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร'); return; }
+    if (pw !== pw2)     { showAlert('รหัสผ่านไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง'); return; }
+
+    setLoading('btn-register', true);
+    try {
+      /* สร้าง Auth user */
+      const cred = await auth.createUserWithEmailAndPassword(email, pw);
+
+      /* อัปเดต displayName */
+      await cred.user.updateProfile({ displayName: name });
+
+      /* บันทึกลง Firestore users collection */
+      await db.collection('users').doc(cred.user.uid).set({
+        uid:         cred.user.uid,
+        displayName: name,
+        email:       email,
+        role:        'customer',
+        createdAt:   firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      // onAuthStateChanged จะ redirect อัตโนมัติ
+    } catch (err) {
+      setLoading('btn-register', false);
+      document.getElementById('btn-register').innerHTML = '<i class="fas fa-user-plus"></i> สมัครสมาชิก';
+      showAlert(getErrMsg(err.code));
+    }
+  }
+
+  /* ---- GOOGLE ---- */
+  async function doGoogle() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    try {
+      const result = await auth.signInWithPopup(provider);
+      const user   = result.user;
+
+      /* บันทึก/อัปเดต users collection */
+      await db.collection('users').doc(user.uid).set({
+        uid:         user.uid,
+        displayName: user.displayName || '',
+        email:       user.email || '',
+        role:        'customer',
+        createdAt:   firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true }); // merge: true = ไม่ทับข้อมูลเดิมถ้ามีอยู่แล้ว
+
+      // onAuthStateChanged จะ redirect อัตโนมัติ
+    } catch (err) {
+      showAlert(getErrMsg(err.code));
+    }
+  }
+
+  /* ---- FORGOT PASSWORD ---- */
+  async function forgotPassword() {
+    const email = document.getElementById('login-email').value.trim();
+    if (!email) { showAlert('กรุณากรอกอีเมลก่อนกด "ลืมรหัสผ่าน"'); return; }
+    try {
+      await auth.sendPasswordResetEmail(email);
+      showAlert(`ส่งลิงก์รีเซ็ตรหัสผ่านไปที่ ${email} แล้ว`, 'success');
+    } catch (err) {
+      showAlert(getErrMsg(err.code));
+    }
+  }
+
+  /* ---- ERROR MESSAGES ---- */
+  function getErrMsg(code) {
+    const map = {
+      'auth/user-not-found':       'ไม่พบบัญชีนี้ในระบบ',
+      'auth/wrong-password':       'รหัสผ่านไม่ถูกต้อง',
+      'auth/invalid-email':        'รูปแบบอีเมลไม่ถูกต้อง',
+      'auth/email-already-in-use': 'อีเมลนี้มีบัญชีอยู่แล้ว',
+      'auth/weak-password':        'รหัสผ่านอ่อนเกินไป ต้องมีอย่างน้อย 6 ตัว',
+      'auth/too-many-requests':    'ลองหลายครั้งเกินไป กรุณารอสักครู่',
+      'auth/popup-closed-by-user': 'ปิด popup ก่อนเสร็จสิ้น กรุณาลองใหม่',
+      'auth/network-request-failed': 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต',
+      'auth/invalid-credential':   'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+    };
+    return map[code] || 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง';
+  }
+
+  /* ---- ENTER KEY ---- */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const loginActive = document.getElementById('pane-login').classList.contains('active');
+    if (loginActive) doLogin();
+    else doRegister();
+  });
+</script>
+</body>
+</html>

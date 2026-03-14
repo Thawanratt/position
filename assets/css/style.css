@@ -1,0 +1,386 @@
+:root {
+    --yellow: #f6d365;
+    --black: #333333;
+    --white: #ffffff;
+}
+
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+.hamburger {
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: absolute;
+    right: 0px;
+}
+/* header */
+ /* --- header (รวมทุกอย่างที่อยู่บนรูป Banner) --- */
+header {
+    height: 800px;
+    background: url("../img/banner2.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center 70%;
+
+    nav {
+        margin: 0 2rem;
+        .nav-wrapper { 
+            position: relative; 
+            height: 200px;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+
+            .logo img {
+                 width: 150px;
+                 height: auto;
+            }
+            .menu {
+                display: flex;
+                list-style: none;
+                li {
+                    margin-left: 50px;
+                    a {
+                        color: var(--white);
+                        text-decoration: none; /* ลบเส้นใต้ */
+                    }
+                }
+            }
+        }
+    }
+
+    /* ย้าย shop-title มาไว้ตรงนี้ เพื่อให้มันอยู่บนพื้นหลัง banner */
+    .shop-title {
+        .shop-title-wrapper {
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            .shop-title-box {
+                width: 800px;
+                margin: 10px;
+
+                h1 { font-size: clamp(2rem, 10vw, 6.875rem); }
+                p { font-size: clamp(1rem, 10vw, 1.875rem); }
+
+                .btn {
+                    background-color: var(--yellow);
+                    color: var(--black);
+                    max-width: 320px;
+                    width: 100%;
+                    height: 65px;
+                    display: inline-flex;
+                    justify-content: center;
+                    align-items: center;
+                    text-transform: uppercase;
+                    font-weight: bold;
+                    text-decoration: none;
+                    border-radius: 5px;
+                    margin-top: 65px;
+                } 
+            }
+        }
+    }
+} 
+
+/* Media ของ Header */
+@media screen and (min-width: 768px) { 
+    .hamburger { display: none; }
+}
+
+@media screen and (max-width: 768px) {
+    header {
+        height: auto;
+        padding: 3rem 0;
+        nav .nav-wrapper {
+            flex-direction: column;
+            align-items: flex-start;
+            margin: 3rem 0;
+            height: auto;
+            .menu {
+                display: none;
+                flex-direction: column;
+                li { margin-left: 0; margin-top: 2rem; }
+                &.show { display: flex; }
+            }
+        }
+    }
+}
+
+/* Section Shop  */
+.welcome-section {
+    background: linear-gradient(rgba(60,0,0,0.5), rgba(60,0,0,0.5)), url("../img/bb.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 800px; /* ใช้ min-height จะยืดหยุ่นกว่า */
+    color: var(--white);
+    padding: 5rem 0;
+
+    .welcome-section-title {
+        margin: 3rem 0;
+        text-align: center;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        h2 { font-size: clamp(2rem, 10vw, 3.875rem); }
+        p { font-size: clamp(1rem, 10vw, 1.675rem); }
+    }
+
+    .welcome-section-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        
+        .welcome-section-items {
+            display: flex;
+            flex-direction: column;
+            color: var(--black);
+                background-color: var(--white);
+                padding: 20px;
+                border-radius: 15px;
+                height: 100%;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                text-align: center;
+                transition: transform 0.3s;
+
+                &:hover { 
+                    transform: translateY(-10px); 
+                }
+
+            img { 
+                width: 100%; 
+                height: auto; 
+            }
+            h3 { 
+                font-size: clamp(1rem, 10vw, 2rem); 
+                margin: 1rem 0; 
+                
+            }
+            p { 
+                font-size: clamp(1rem, 10vw, 1.25rem);
+             }
+        }
+    }
+}
+
+/* Media ของ Welcome Section */
+@media screen and (max-width: 768px) {
+    .welcome-section {
+        height: auto;
+        padding: 3rem 0;
+    }
+}
+.gallery-section {
+    padding: 80px 0;
+    background-color: #f8f9fa; /* หรือสีพื้นหลังที่ชอบ */
+
+    .gallery-section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        h2 { font-size: 3rem; color: var(--black); }
+        p { color: #666; }
+    }
+
+    .gallery-section-grid {
+        display: grid;
+        /* แบ่งเป็น 4 คอลัมน์ (ปรับได้ตามใจชอบ) */
+        grid-template-columns: repeat(4, 1fr); 
+        /* กำหนดความสูงมาตรฐานของ 1 แถวไว้ที่ 250px */
+        grid-auto-rows: 250px; 
+        gap: 20px;
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 15px; /* ขอบมนแบบในตัวอย่าง */
+            
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover; /* บังคับให้รูปเต็มกรอบโดยไม่เบี้ยว */
+                transition: transform 0.5s ease;
+                display: block;
+            }
+
+            &:hover img {
+                transform: scale(1.1); /* เวลาเมาส์วางแล้วรูปซูมเข้าเบาๆ */
+            }
+        }
+
+        /* --- เทคนิคเด็ด: กำหนดความสูงต่ำให้แต่ละรูป --- */
+        /* รูปที่ 1: ให้สูงกินพื้นที่ 2 แถว */
+        .item-1 { grid-row: span 2; } 
+        
+        /* รูปที่ 2: ให้สูง 1 แถวแต่กว้างกินพื้นที่ 2 คอลัมน์ */
+        .item-2 { grid-column: span 2; } 
+        
+        /* รูปที่ 3: ให้สูง 2 แถว */
+        .item-3 { grid-row: span 2; }
+        
+        /* รูปที่ 4: ปกติ (1x1) */
+     
+        /* รูปที่ 5: ให้กว้างกินพื้นที่ 2 คอลัมน์ */
+        .item-5 { grid-column: span 2; }
+        .item-7 { grid-column: 3;  grid-row: 2;}
+}
+}
+
+/* ทำให้ Gallery สวยในมือถือด้วย */
+@media screen and (max-width: 768px) {
+    .gallery-section-grid {
+        grid-template-columns: repeat(2, 1fr); /* ในมือถือเหลือแค่ 2 คอลัมน์พอ */
+        grid-auto-rows: 200px;
+        
+        /* ยกเลิกการขยายช่องเพื่อให้เรียงกันง่ายขึ้นในมือถือ */
+        .item-1, .item-2, .item-3, .item-4, .item-5 {
+            grid-row: span 1;
+            grid-column: span 1;
+        }
+    }
+}
+/* stats */
+.stats {
+    background: url("../img/banner2.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: var(--black);
+    min-height: 800px;
+    overflow: hidden; /* ป้องกันเนื้อหาล้นออกนอกกรอบ */
+    
+    .stats-title {
+        text-align: center;
+        padding: 3rem 0;
+        h2 { font-size: clamp(2rem, 10vw, 3.875rem); }
+        p { font-size: clamp(1rem, 10vw, 1.675rem); }
+    }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        padding: 0 2rem;
+
+        .stats-item {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+
+
+            h3 { font-size: clamp(1rem, 10vw, 2rem); margin-bottom: 1rem; }
+            p { font-size: clamp(1rem, 10vw, 1.25rem); color: #666; }
+        }
+    }
+}
+/* footer */
+footer {
+    background-color: var(--black);
+    color: var(--white);
+    padding: 80px 0 20px 0; /* เพิ่มพื้นที่ด้านบนให้ดูโปร่ง */
+    font-size: 0.9rem;
+
+    .footer-grid {
+        display: grid;
+        /* แบ่ง 3 คอลัมน์เท่าๆ กัน */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        padding-bottom: 50px;
+    }
+
+    .footer-grid-item {
+        h3 {
+            color: var(--yellow); /* ใช้สีเหลืองทองตามตัวแปรของคุณ */
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            margin-bottom: 10px;
+            opacity: 0.7; /* ทำให้ตัวหนังสือดูซอฟต์ลง */
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            
+            i { color: var(--yellow); } /* ไอคอนสีเหลืองจางๆ */
+        }
+
+        ul {
+            list-style: none;
+            
+            li {
+                margin-bottom: 12px;
+                
+                a {
+                    color: var(--white);
+                    text-decoration: none;
+                    opacity: 0.6;
+                    transition: 0.3s ease;
+
+                    &:hover {
+                        opacity: 1;
+                        color: var(--yellow);
+                        padding-left: 5px; /* เอฟเฟกต์ขยับนิดๆ เวลา Hover */
+                    }
+                }
+            }
+        }
+
+        /* แต่งปุ่ม Social ให้เป็นวงกลม */
+        .social-links {
+            display: flex;
+            gap: 15px;
+            
+            li a {
+                width: 40px;
+                height: 40px;
+                background: rgba(255,255,255,0.1);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 50%;
+                opacity: 1;
+                
+                &:hover {
+                    background: var(--yellow);
+                    color: var(--black);
+                    transform: translateY(-5px);
+                }
+            }
+        }
+    }
+
+    /* เส้นปิดท้ายด้านล่าง */
+    .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding-top: 30px;
+        text-align: center;
+        
+        p {
+            opacity: 0.4;
+            font-size: 0.8rem;
+        }
+    }
+}
+
+/* จัดระเบียบสำหรับมือถือ */
+@media screen and (max-width: 768px) {
+    footer {
+        text-align: center;
+        .footer-grid-item p { justify-content: center; }
+        .footer-grid-item .social-links { justify-content: center; }
+    }
+}
