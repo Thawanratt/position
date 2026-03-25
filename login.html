@@ -15,18 +15,23 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --rose:     #c0385a;
-      --rose-lt:  #e8547a;
-      --rose-bg:  #fce8ef;
-      --rose-mid: #f0dce2;
-      --dark:     #2c1a22;
-      --mid:      #8a6070;
-      --bg:       #fff8f9;
-      --white:    #ffffff;
-      --green:    #2e9e6a;
-      --err:      #e03030;
-    }
+  :root {
+  /* Core Palette: เน้นความเข้มขรึมและหรูหรา */
+  --dark:     #1a1a1a;    /* สีดำถ่าน (Charcoal) สำหรับ Navbar/Text */
+  --rose:     #56524e;    /* สีทองหม่น (Muted Gold) แทนสีชมพูเดิม ให้ลุคดูแพง */
+  --rose-lt:  #c5a059;    /* สีทองสว่าง (Champagne Gold) สำหรับ Hover */
+  
+  /* Background & Surfaces: ปรับให้ดูสะอาดตา ไม่ชมพูจนเกินไป */
+  --bg:       #fafafa;    /* สี Off-white นวลๆ สบายตา */
+  --white:    #ffffff;    /* สีขาวบริสุทธิ์ สำหรับ Card */
+  --rose-bg:  #f4f4f4;    /* สีเทาอ่อนมาก สำหรับพื้นหลังส่วนประกอบ */
+  --rose-mid: #e5e5e5;    /* สีเส้นขอบ (Border) ที่ดูบางเบา */
+  
+  /* Typography & Accents */
+  --mid:      #555555;    /* สีเทาเข้ม สำหรับข้อความรอง/Review count */
+  --green:    #4a6741;    /* สีเขียวหัวเป็ด (Sage Green) สำหรับสถานะที่มีสินค้า */
+  --err:      #1e1c1c;    /* สีแดงไวน์ สำหรับแจ้งเตือน */
+}
 
     body {
       font-family: 'Prompt', sans-serif;
@@ -39,7 +44,7 @@
     /* ---- LEFT PANEL ---- */
     .left-panel {
       width: 45%;
-      background: linear-gradient(145deg, #2c1a22 0%, #c0385a 60%, #e8547a 100%);
+      background: linear-gradient(145deg, #4b4145 0%, #170c0f 60%, #faf7f8 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -176,7 +181,7 @@
       background: var(--white);
       color: var(--rose);
       font-weight: 600;
-      box-shadow: 0 2px 8px rgba(192,56,90,0.15);
+      box-shadow: 0 2px 8px rgba(218, 208, 210, 0.15);
     }
 
     /* ---- FORM ---- */
@@ -268,7 +273,7 @@
       gap: 10px;
     }
     .auth-alert.show { display: flex; }
-    .auth-alert.error   { background: #fff0f0; color: var(--err); border: 1px solid #ffd0d0; }
+    .auth-alert.error   { background: #fff0f0; color: var(--err); border: 1px solid #cdc0c0; }
     .auth-alert.success { background: #f0fff7; color: var(--green); border: 1px solid #c0eedd; }
 
     /* ---- SUBMIT ---- */
@@ -288,7 +293,7 @@
     .btn-auth:hover:not(:disabled) {
       background: var(--rose-lt);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(192,56,90,0.3);
+      box-shadow: 0 8px 24px rgba(49, 37, 40, 0.3);
     }
     .btn-auth:disabled { opacity: 0.65; cursor: not-allowed; }
 
@@ -317,7 +322,7 @@
       transition: all 0.2s;
     }
     .btn-google:hover {
-      border-color: #c0385a;
+      border-color: #322f30;
       background: var(--rose-bg);
     }
     .btn-google img { width: 18px; height: 18px; }
@@ -381,7 +386,7 @@
   <div class="auth-box">
 
     <div class="auth-welcome">
-      <h1 id="welcome-title">ยินดีต้อนรับกลับ 👋</h1>
+      <h1 id="welcome-title">ยินดีต้อนรับกลับ </h1>
       <p id="welcome-sub">เข้าสู่ระบบเพื่อดูประวัติและสั่งซื้อสินค้า</p>
     </div>
 
@@ -514,10 +519,10 @@
     hideAlert();
 
     if (tab === 'login') {
-      document.getElementById('welcome-title').textContent = 'ยินดีต้อนรับกลับ 👋';
+      document.getElementById('welcome-title').textContent = 'ยินดีต้อนรับกลับ ';
       document.getElementById('welcome-sub').textContent   = 'เข้าสู่ระบบเพื่อดูประวัติและสั่งซื้อสินค้า';
     } else {
-      document.getElementById('welcome-title').textContent = 'สร้างบัญชีใหม่ ✨';
+      document.getElementById('welcome-title').textContent = 'สร้างบัญชีใหม่ ';
       document.getElementById('welcome-sub').textContent   = 'สมัครฟรี รับสิทธิ์ส่วนลดพิเศษสำหรับสมาชิก';
     }
   }

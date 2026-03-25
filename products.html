@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Products - Cosmetics</title>
-  <link rel="stylesheet" href="assets/css/products.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <title>Products - Cosmetics Luxury</title>
+  <link rel="stylesheet" href="/assets/css/products.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
 <body>
 
-  <!-- NAVBAR -->
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast"></div>
+
   <nav class="navbar">
     <div class="nav-logo">
-      <img src="https://i.imgur.com/8QfYBUt.png" alt="Cosmetics Logo" onerror="this.style.display='none'"/>
       <span class="logo-text">Cosmetics</span>
     </div>
     <ul class="nav-links">
@@ -22,237 +23,400 @@
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <div class="nav-cart">
+    <div class="nav-cart" onclick="toggleCartPanel()">
       <i class="fas fa-shopping-cart"></i>
-      <span class="cart-badge">3</span>
+      <span class="cart-badge" id="cart-badge">0</span>
     </div>
   </nav>
 
-  <!-- MAIN CONTENT -->
-  <main class="main-content">
+  <!-- CART PANEL -->
+  <div id="cart-panel" class="cart-panel">
+    <div class="cart-panel-header">
+      <h3>ตะกร้าสินค้า</h3>
+      <button onclick="toggleCartPanel()" class="close-cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="cart-items-list" class="cart-items-list">
+      <p class="cart-empty">ยังไม่มีสินค้าในตะกร้า</p>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">รวม: <strong id="cart-total-price">฿0</strong></div>
+      <button class="checkout-btn" onclick="sessionStorage.setItem('redirect_after_login','checkout.html'); window.location.href='login.html'">ชำระเงิน</button>
+    </div>
+  </div>
+  <div id="cart-overlay" class="cart-overlay" onclick="toggleCartPanel()"></div>
 
-    <!-- SIDEBAR FILTER -->
+  <main class="main-content">
     <aside class="sidebar">
       <div class="sidebar-section">
         <h3>หมวดหมู่</h3>
-        <ul class="filter-list">
-          <li><label><input type="checkbox" checked/> ทั้งหมด <span class="count">(248)</span></label></li>
-          <li><label><input type="checkbox"/> สกินแคร์ <span class="count">(89)</span></label></li>
-          <li><label><input type="checkbox"/> เมคอัพ <span class="count">(64)</span></label></li>
-          <li><label><input type="checkbox"/> ครีมกันแดด <span class="count">(42)</span></label></li>
-          <li><label><input type="checkbox"/> ทำความสะอาด <span class="count">(35)</span></label></li>
-          <li><label><input type="checkbox"/> ผมและร่างกาย <span class="count">(18)</span></label></li>
+        <ul class="filter-list" id="category-filter">
+          <li><label><input type="checkbox" value="all" checked onchange="handleFilter(this,'category')"/> ทั้งหมด <span class="count">(248)</span></label></li>
+          <li><label><input type="checkbox" value="สกินแคร์" onchange="handleFilter(this,'category')"/> สกินแคร์ <span class="count">(89)</span></label></li>
+          <li><label><input type="checkbox" value="เมคอัพ" onchange="handleFilter(this,'category')"/> เมคอัพ <span class="count">(64)</span></label></li>
+          <li><label><input type="checkbox" value="บำรุงผิว" onchange="handleFilter(this,'category')"/> บำรุงผิว <span class="count">(52)</span></label></li>
+          <li><label><input type="checkbox" value="กันแดด" onchange="handleFilter(this,'category')"/> กันแดด <span class="count">(43)</span></label></li>
+          
         </ul>
       </div>
-
       <div class="sidebar-section">
         <h3>แบรนด์</h3>
-        <ul class="filter-list">
-          <li><label><input type="checkbox"/> Biore <span class="count">(24)</span></label></li>
-          <li><label><input type="checkbox"/> Vaseline <span class="count">(18)</span></label></li>
-          <li><label><input type="checkbox"/> Lancome <span class="count">(15)</span></label></li>
-          <li><label><input type="checkbox"/> MizuMi <span class="count">(12)</span></label></li>
-          <li><label><input type="checkbox"/> BIOTHERM <span class="count">(9)</span></label></li>
-          <li><label><input type="checkbox"/> BSC <span class="count">(7)</span></label></li>
-          <li><label><input type="checkbox"/> Parrot <span class="count">(5)</span></label></li>
+        <ul class="filter-list" id="brand-filter">
+          <li><label><input type="checkbox" value="MizuMi" onchange="handleFilter(this,'brand')"/> MizuMi <span class="count">(12)</span></label></li>
+          <li><label><input type="checkbox" value="Lancome" onchange="handleFilter(this,'brand')"/> Lancome <span class="count">(15)</span></label></li>
+          <li><label><input type="checkbox" value="Biore" onchange="handleFilter(this,'brand')"/> Biore <span class="count">(24)</span></label></li>
+          <li><label><input type="checkbox" value="Vaseline" onchange="handleFilter(this,'brand')"/> Vaseline <span class="count">(18)</span></label></li>
+          <li><label><input type="checkbox" value="Shiseido" onchange="handleFilter(this,'brand')"/> Shiseido <span class="count">(20)</span></label></li>
+          <li><label><input type="checkbox" value="Maybelline" onchange="handleFilter(this,'brand')"/> Maybelline <span class="count">(10)</span></label></li>
         </ul>
       </div>
-
       <div class="sidebar-section">
-        <h3>คะแนนรีวิว</h3>
-        <ul class="filter-list rating-filter">
-          <li><label><input type="checkbox"/> <span class="stars">★★★★★</span> 5 ดาว</label></li>
-          <li><label><input type="checkbox"/> <span class="stars">★★★★</span>☆ 4+ ดาว</label></li>
-          <li><label><input type="checkbox"/> <span class="stars">★★★</span>☆☆ 3+ ดาว</label></li>
+        <h3>ราคา</h3>
+        <ul class="filter-list" id="price-filter">
+          <li><label><input type="checkbox" value="0-300" onchange="handleFilter(this,'price')"/> ต่ำกว่า ฿300 <span class="count">(48)</span></label></li>
+          <li><label><input type="checkbox" value="300-600" onchange="handleFilter(this,'price')"/> ฿300 - ฿600 <span class="count">(82)</span></label></li>
+          <li><label><input type="checkbox" value="600-1000" onchange="handleFilter(this,'price')"/> ฿600 - ฿1,000 <span class="count">(65)</span></label></li>
+          <li><label><input type="checkbox" value="1000-99999" onchange="handleFilter(this,'price')"/> มากกว่า ฿1,000 <span class="count">(53)</span></label></li>
         </ul>
       </div>
     </aside>
 
-    <!-- PRODUCT AREA -->
     <section class="product-area">
-
-      <!-- TOP BAR -->
       <div class="product-topbar">
-        <div class="topbar-left">
-          <h2>ผลิตภัณฑ์ <span class="result-count">248 รายการ</span></h2>
-          <p class="topbar-sub">ค้นหารีวิวผลิตภัณฑ์ที่คุณต้องการได้ที่นี่</p>
-        </div>
+        <h2>Our Collections <span class="result-count" id="result-count">248 รายการ</span></h2>
         <div class="topbar-right">
           <div class="search-bar">
             <i class="fas fa-search"></i>
-            <input type="text" placeholder="ค้นหาผลิตภัณฑ์..."/>
+            <input type="text" id="search-input" placeholder="ค้นหาผลิตภัณฑ์..." oninput="handleSearch()"/>
           </div>
-          <div class="sort-select">
-            <label>จัดเรียง</label>
-            <select>
-              <option>รีวิวมากที่สุด</option>
-              <option>คะแนนสูงสุด</option>
-              <option>ใหม่ล่าสุด</option>
-            </select>
-          </div>
+          <select class="sort-select" id="sort-select" onchange="handleSort()">
+            <option value="default">รีวิวมากที่สุด</option>
+            <option value="price-high">ราคาสูง - ต่ำ</option>
+            <option value="price-low">ราคาต่ำ - สูง</option>
+            <option value="name">ชื่อ A-Z</option>
+          </select>
         </div>
       </div>
 
-      <!-- TOP 100 BANNER -->
-      <div class="top100-banner">
-        <span class="star-deco">★★</span>
-        Top 100 จัดอันดับผลิตภัณฑ์ที่มีรีวิวมากที่สุดใน 3 เดือน
-        <span class="star-deco">★★</span>
-        <div class="date-range"><i class="far fa-calendar-alt"></i> 14 ธ.ค. 2568 – 14 มี.ค. 2569</div>
+      <div class="product-grid" id="product-grid">
+        <!-- Rendered by JS -->
       </div>
 
-      <!-- PRODUCT GRID -->
-      <div class="product-grid">
-
-        <!-- Card 1 -->
-        <div class="product-card recommend">
-          <div class="badge-recommend">Recommend</div>
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=200&h=200&fit=crop" alt="MizuMi Cleansing Balm"/>
-          </div>
-          <div class="card-body">
-            <span class="brand-tag">MizuMi</span>
-            <h4>3-In-1 Melt Away Cleansing Balm Coconut</h4>
-            <div class="rating">
-              <span class="stars empty">☆☆☆☆☆</span>
-              <span class="review-count">(0 รีวิว)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="product-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=200&h=200&fit=crop" alt="Biore UV"/>
-          </div>
-          <div class="card-body">
-            <span class="brand-tag biore">Biore</span>
-            <h4>UV Aqua Rich Watery Essence SPF50+ PA++++</h4>
-            <div class="rating">
-              <span class="stars">★★★★</span>☆
-              <span class="score">4.3</span>
-              <span class="review-count">(1200 รีวิว)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="product-card">
-          <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=200&h=200&fit=crop" alt="Lancome Matte Shaker"/>
-          </div>
-          <div class="card-body">
-            <span class="brand-tag lancome">Lancome</span>
-            <h4>Matte Shaker</h4>
-            <div class="rating">
-              <span class="stars">★★★★</span>☆
-              <span class="score">4.6</span>
-              <span class="review-count">(612 รีวิว)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="product-card featured">
-          <div class="badge-rank">🏆 อันดับ 2 body lotion</div>
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=200&h=200&fit=crop" alt="Vaseline Bright UV"/>
-          </div>
-          <div class="card-body">
-            <span class="brand-tag vaseline">Vaseline</span>
-            <h4>Healthy Bright UV Extra Brightening Gluta Ceramide</h4>
-            <div class="rating">
-              <span class="stars">★★★★</span>☆
-              <span class="score">4.3</span>
-              <span class="review-count">(637 รีวิว)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="product-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1571875257727-256c39da42af?w=200&h=200&fit=crop" alt="Parrot Oil in Bath"/>
-          </div>
-          <div class="card-body">
-            <span class="brand-tag parrot">Parrot</span>
-            <h4>Oil in Bath</h4>
-            <div class="rating">
-              <span class="stars">★★★★</span>☆
-              <span class="score">4.6</span>
-              <span class="review-count">(535 รีวิว)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="product-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=200&h=200&fit=crop" alt="BSC Sunscreen"/>
-          </div>
-          <div class="card-body">
-            <span class="brand-tag bsc">BSC</span>
-            <h4>Expert White Spot Protect Sunscreen SPF50+</h4>
-            <div class="rating">
-              <span class="stars">★★★★</span>☆
-              <span class="score">4.8</span>
-              <span class="review-count">(312 รีวิว)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 7 -->
-        <div class="product-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=200&h=200&fit=crop" alt="BIOTHERM Life Plankton"/>
-          </div>
-          <div class="card-body">
-            <span class="brand-tag biotherm">BIOTHERM</span>
-            <h4>Life Plankton™ Essence</h4>
-            <div class="rating">
-              <span class="stars">★★★★</span>☆
-              <span class="score">4.7</span>
-              <span class="review-count">(502 รีวิว)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 8 -->
-        <div class="product-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=200&h=200&fit=crop" alt="Vaseline Body Wash"/>
-          </div>
-          <div class="card-body">
-            <span class="brand-tag vaseline">Vaseline</span>
-            <h4>Body Wash Glutaglow</h4>
-            <div class="rating">
-              <span class="stars">★★★★</span>☆
-              <span class="score">4.7</span>
-              <span class="review-count">(458 รีวิว)</span>
-            </div>
-          </div>
-        </div>
-
+      <div class="pagination" id="pagination">
+        <!-- Rendered by JS -->
       </div>
-
-      <!-- PAGINATION -->
-      <div class="pagination">
-        <button class="page-btn active">1</button>
-        <button class="page-btn">2</button>
-        <button class="page-btn">3</button>
-        <span>...</span>
-        <button class="page-btn">24</button>
-        <button class="page-btn next">ถัดไป <i class="fas fa-chevron-right"></i></button>
-      </div>
-
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <p>© 2569 Cosmetics. All rights reserved.</p>
   </footer>
 
-  <script src="assets/js/cart.js"></script>
+  <script>
+  // ─────────────────────────────────────────
+  // DATA
+  // ─────────────────────────────────────────
+  const ALL_PRODUCTS = [
+    { id:1,  brand:'MizuMi',   name:'3-In-1 Melt Away Cleansing',       price:897,  img:'assets/img/v18.png', rating:5, reviews:0,    category:'สกินแคร์' },
+    { id:2,  brand:'Lancome',  name:'Matte Shaker High Pigment',         price:479,  img:'assets/img/v9.png', rating:4, reviews:612,  category:'เมคอัพ' },
+    { id:3,  brand:'Biore',    name:'UV Aqua Rich Essence SPF50',        price:296,  img:'assets/img/v3.png', rating:4, reviews:1200, category:'กันแดด' },
+    { id:4,  brand:'Vaseline', name:'Healthy Bright Gluta-Hya',          price:220,  img:'assets/img/v8.png', rating:4, reviews:637,  category:'บำรุงผิว' },
+    { id:5,  brand:'Shiseido', name:'Ultimune Power Infusing Concentrate',price:1850, img:'assets/img/v12.png', rating:5, reviews:321,  category:'สกินแคร์' },
+    { id:6,  brand:'Lancome',  name:'Génifique Youth Activating Serum',  price:2390, img:'assets/img/v5.png', rating:5, reviews:889,  category:'สกินแคร์' },
+    { id:7,  brand:'Biore',    name:'Perfect Milk Facial Foam',          price:185,  img:'assets/img/v11.png', rating:4, reviews:450,  category:'สกินแคร์' },
+    { id:8,  brand:'MizuMi',   name:'Vitamin C Brightening Serum',       price:285,  img:'assets/img/v15.png', rating:4, reviews:198,  category:'สกินแคร์' },
+    { id:9,  brand:'Vaseline', name:'Intensive Care Advanced Repair',     price:289,  img:'assets/img/v2.png', rating:4, reviews:1502, category:'บำรุงผิว' },
+    { id:10, brand:'Shiseido', name:'Synchro Skin Radiant Lifting Foundation',price:1690,img:'assets/img/v14.png',rating:5, reviews:267,  category:'เมคอัพ' },
+    { id:11, brand:'Lancome',  name:'Juicy Tubes Original Lip Gloss',    price:550,  img:'assets/img/v6.png', rating:4, reviews:730,  category:'เมคอัพ' },
+    { id:12, brand:'Biore',    name:'UV Baby Milk Watery Essence',        price:320,  img:'assets/img/v4.png', rating:4, reviews:980,  category:'กันแดด' },
+    { id:13, brand:'MizuMi',   name:'Rose Water Hydrating Toner',         price:420,  img:'assets/img/v13.png', rating:4, reviews:310,  category:'สกินแคร์' },
+    { id:14, brand:'Vaseline', name:'Lip Therapy Rosy Lips',             price:129,  img:'assets/img/v1.png', rating:4, reviews:2100, category:'บำรุงผิว' },
+    { id:15, brand:'Shiseido', name:'Waso Color-Smart Day Moisturizer',   price:1250, img:'assets/img/v16.png', rating:5, reviews:145,  category:'สกินแคร์' },
+    { id:16, brand:'Lancome',  name:'Hypnôse Volume-à-Porter Mascara',   price:890,  img:'assets/img/v10.png', rating:4, reviews:512,  category:'เมคอัพ' },
+    { id:17, brand:'Biore',    name:'Pore Minimizing Cleansing Water',    price:400,  img:'assets/img/v7.png', rating:3, reviews:678,  category:'สกินแคร์' },
+    { id:18, brand:'MizuMi',   name:'Collagen Peptide Night Cream',       price:330,  img:'assets/img/v17.png', rating:5, reviews:87,   category:'บำรุงผิว' },
+    { id:19, brand:'Maybelline', name:'Fit Me Matte + Poreless Foundation', price:299,  img:'assets/img/v19.png', rating:4, reviews:1500, category:'เมคอัพ' },
+    { id:20, brand:'Revlon',   name:'ColorStay Makeup for Combo/Oily Skin',price:350,  img:'assets/img/v20.png', rating:4, reviews:800,  category:'เมคอัพ' },
+    { id:21, brand:'Maybelline', name:'Maybelline Tattoo Crayon Liner', price:299,  img:'assets/img/v21.png', rating:3, reviews:100, category:'เมคอัพ' }
+];
+
+  const ITEMS_PER_PAGE = 8;
+  let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  let currentPage = 1;
+  let filteredProducts = [...ALL_PRODUCTS];
+  let activeCategories = new Set();
+  let activeBrands = new Set();
+  let activePrices = new Set();
+  let searchQuery = '';
+  let sortMode = 'default';
+
+  // ─────────────────────────────────────────
+  // FILTER LOGIC
+  // ─────────────────────────────────────────
+  function handleFilter(checkbox, type) {
+    const val = checkbox.value;
+    if (type === 'category') {
+      if (val === 'all') {
+        // Uncheck others
+        document.querySelectorAll('#category-filter input').forEach(cb => {
+          if (cb.value !== 'all') cb.checked = false;
+        });
+        activeCategories.clear();
+      } else {
+        document.querySelector('#category-filter input[value="all"]').checked = false;
+        checkbox.checked ? activeCategories.add(val) : activeCategories.delete(val);
+      }
+    } else if (type === 'brand') {
+      checkbox.checked ? activeBrands.add(val) : activeBrands.delete(val);
+    } else if (type === 'price') {
+      checkbox.checked ? activePrices.add(val) : activePrices.delete(val);
+    }
+    applyFilters();
+  }
+
+  function handleSearch() {
+    searchQuery = document.getElementById('search-input').value.toLowerCase();
+    applyFilters();
+  }
+
+  function handleSort() {
+    sortMode = document.getElementById('sort-select').value;
+    applyFilters();
+  }
+
+  function applyFilters() {
+    let results = [...ALL_PRODUCTS];
+
+    // Category
+    if (activeCategories.size > 0) {
+      results = results.filter(p => activeCategories.has(p.category));
+    }
+    // Brand
+    if (activeBrands.size > 0) {
+      results = results.filter(p => activeBrands.has(p.brand));
+    }
+    // Price
+    if (activePrices.size > 0) {
+      results = results.filter(p => {
+        return [...activePrices].some(range => {
+          const [min, max] = range.split('-').map(Number);
+          return p.price >= min && p.price <= max;
+        });
+      });
+    }
+    // Search
+    if (searchQuery) {
+      results = results.filter(p =>
+        p.name.toLowerCase().includes(searchQuery) ||
+        p.brand.toLowerCase().includes(searchQuery)
+      );
+    }
+    // Sort
+    if (sortMode === 'price-high') results.sort((a,b) => b.price - a.price);
+    else if (sortMode === 'price-low') results.sort((a,b) => a.price - b.price);
+    else if (sortMode === 'name') results.sort((a,b) => a.name.localeCompare(b.name));
+    else results.sort((a,b) => b.reviews - a.reviews);
+
+    filteredProducts = results;
+    currentPage = 1;
+    renderProducts();
+    renderPagination();
+    document.getElementById('result-count').textContent = results.length + ' รายการ';
+  }
+
+  // ─────────────────────────────────────────
+  // RENDER PRODUCTS
+  // ─────────────────────────────────────────
+  function renderProducts() {
+    const grid = document.getElementById('product-grid');
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const pageItems = filteredProducts.slice(start, start + ITEMS_PER_PAGE);
+
+    if (pageItems.length === 0) {
+      grid.innerHTML = '<p class="no-result">ไม่พบสินค้าที่ค้นหา</p>';
+      return;
+    }
+
+    grid.innerHTML = pageItems.map(p => `
+      <div class="product-card">
+        <div class="card-image">
+          <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        </div>
+        <div class="card-body">
+          <span class="brand-tag">${p.brand}</span>
+          <h4>${p.name}</h4>
+          <div class="price-row">
+            <span class="price">฿${p.price.toLocaleString()}</span>
+            <button class="add-to-cart-btn" onclick="addToCart(${p.id})" title="เพิ่มลงตะกร้า">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="rating">
+            ${renderStars(p.rating)}
+            <span class="review-count">(${p.reviews.toLocaleString()})</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderStars(rating) {
+    let s = '';
+    for (let i = 1; i <= 5; i++) {
+      s += i <= rating ? '★' : '☆';
+    }
+    return s;
+  }
+
+  // ─────────────────────────────────────────
+  // PAGINATION
+  // ─────────────────────────────────────────
+  function renderPagination() {
+    const total = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+    const el = document.getElementById('pagination');
+    if (total <= 1) { el.innerHTML = ''; return; }
+
+    let html = '';
+
+    // Prev
+    html += `<button class="page-btn${currentPage === 1 ? ' disabled' : ''}" onclick="goPage(${currentPage-1})">
+      <i class="fas fa-chevron-left"></i>
+    </button>`;
+
+    // Page numbers
+    for (let i = 1; i <= total; i++) {
+      if (
+        i === 1 || i === total ||
+        (i >= currentPage - 1 && i <= currentPage + 1)
+      ) {
+        html += `<button class="page-btn${i === currentPage ? ' active' : ''}" onclick="goPage(${i})">${i}</button>`;
+      } else if (i === currentPage - 2 || i === currentPage + 2) {
+        html += `<span class="page-dots">…</span>`;
+      }
+    }
+
+    // Next
+    html += `<button class="page-btn${currentPage === total ? ' disabled' : ''}" onclick="goPage(${currentPage+1})">
+      ถัดไป <i class="fas fa-chevron-right"></i>
+    </button>`;
+
+    el.innerHTML = html;
+  }
+
+  function goPage(page) {
+    const total = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+    if (page < 1 || page > total) return;
+    currentPage = page;
+    renderProducts();
+    renderPagination();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ─────────────────────────────────────────
+  // CART
+  // ─────────────────────────────────────────
+  function addToCart(productId) {
+    const product = ALL_PRODUCTS.find(p => p.id === productId);
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === productId);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+
+    saveCart();
+    updateCartBadge();
+    renderCartPanel();
+    showToast(`เพิ่ม "${product.name}" ลงตะกร้าแล้ว ✓`);
+  }
+
+  function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    updateCartBadge();
+    renderCartPanel();
+  }
+
+  function changeQty(productId, delta) {
+    const item = cart.find(i => i.id === productId);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) removeFromCart(productId);
+    else {
+      saveCart();
+      updateCartBadge();
+      renderCartPanel();
+    }
+  }
+
+  function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }
+
+  function updateCartBadge() {
+    const total = cart.reduce((sum, i) => sum + i.qty, 0);
+    document.getElementById('cart-badge').textContent = total;
+  }
+
+  function renderCartPanel() {
+    const list = document.getElementById('cart-items-list');
+    const footer = document.getElementById('cart-footer');
+
+    if (cart.length === 0) {
+      list.innerHTML = '<p class="cart-empty">ยังไม่มีสินค้าในตะกร้า</p>';
+      footer.style.display = 'none';
+      return;
+    }
+
+    list.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img src="${item.img}" alt="${item.name}"/>
+        <div class="cart-item-info">
+          <p class="cart-item-name">${item.name}</p>
+          <p class="cart-item-brand">${item.brand}</p>
+          <p class="cart-item-price">฿${(item.price * item.qty).toLocaleString()}</p>
+        </div>
+        <div class="cart-item-controls">
+          <button onclick="changeQty(${item.id}, -1)"><i class="fas fa-minus"></i></button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${item.id}, 1)"><i class="fas fa-plus"></i></button>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    `).join('');
+
+    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    document.getElementById('cart-total-price').textContent = '฿' + total.toLocaleString();
+    footer.style.display = 'block';
+  }
+
+  function toggleCartPanel() {
+    const panel = document.getElementById('cart-panel');
+    const overlay = document.getElementById('cart-overlay');
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    overlay.classList.toggle('show', !isOpen);
+    if (!isOpen) renderCartPanel();
+  }
+
+  // ─────────────────────────────────────────
+  // TOAST
+  // ─────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ─────────────────────────────────────────
+  // INIT
+  // ─────────────────────────────────────────
+  updateCartBadge();
+  applyFilters();
+  </script>
 </body>
 </html>

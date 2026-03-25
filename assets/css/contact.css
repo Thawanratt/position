@@ -42,7 +42,6 @@ body {
 }
 
 .nav-logo { display: flex; align-items: center; gap: 10px; }
-.nav-logo img { height: 44px; }
 .logo-text {
   font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
